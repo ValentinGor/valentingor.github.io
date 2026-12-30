@@ -16,3 +16,22 @@ burger.addEventListener("click", () => {
     burger.classList.toggle("active");
     mmenu.classList.toggle("active");
 });
+
+// Badges appear one by one when the block comes into view
+const badgesList = document.querySelector(".badges__list");
+
+if (badgesList && "IntersectionObserver" in window) {
+    badgesList.querySelectorAll(".badge").forEach((badge, i) => badge.style.setProperty("--i", i));
+    badgesList.classList.add("is-ready");
+
+    const badgesObserver = new IntersectionObserver(
+        (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                badgesList.classList.add("is-visible");
+                badgesObserver.disconnect();
+            }
+        },
+        { threshold: 0.1 }
+    );
+    badgesObserver.observe(badgesList);
+}
